@@ -1,0 +1,21 @@
+msi_behavior_move_to:
+  ros__parameters:
+    action_name: /msi_behavior/move_to
+    odom_topic: /odom
+    cmd_vel_topic: cmd_vel
+    ackermann_topic: ackermann_cmd
+
+    control_rate: 20.0        # Hz
+    odom_timeout: 1.0         # s, stop if /odom is older than this
+
+    # defaults when the goal field is <= 0 (GUI normally sends its own values)
+    max_linear: 5.0           # m/s
+    max_angular: 1.309        # rad (75 deg)
+    min_linear: 0.2           # m/s
+    kp_steering: 2.0
+    tolerance: 0.2            # m
+
+    slow_angle: 0.5           # rad, heading error above which speed is reduced
+    slow_angle_ratio: 0.5
+    slow_distance: 1.0        # m, distance below which speed is reduced
+    slow_distance_ratio: 0.4

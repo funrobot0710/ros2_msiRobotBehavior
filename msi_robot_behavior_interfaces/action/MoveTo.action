@@ -1,0 +1,24 @@
+# MoveTo behavior: drive the robot through a list of targets (odom/world frame).
+# Values <= 0 fall back to the server's ROS parameters of the same name.
+
+# ---------- Goal ----------
+geometry_msgs/Point[] targets   # x, y in metres (z ignored), visited in order
+string  drive_mode              # "Ackermann" -> ackermann_cmd, anything else -> cmd_vel (Twist)
+float32 max_linear              # m/s
+float32 max_angular             # rad/s (or steering rad in Ackermann mode)
+float32 min_linear              # m/s, lower bound of forward speed while moving
+float32 kp_steering             # angular = kp_steering * heading_error
+float32 tolerance               # m, distance at which a target counts as reached
+float32 acceleration            # m/s^2, Ackermann only (0 = as fast as possible)
+---
+# ---------- Result ----------
+bool    success
+uint32  reached                 # number of targets reached
+string  message
+---
+# ---------- Feedback ----------
+uint32  current_index           # index (into goal.targets) of the target being driven to
+geometry_msgs/Point current_target
+float32 distance                # m, robot -> current target
+float32 linear                  # commanded linear speed
+float32 angular                 # commanded angular speed / steering

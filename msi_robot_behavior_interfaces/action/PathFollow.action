@@ -1,0 +1,27 @@
+# PathFollow behavior: follow a path (polyline through all points, odom/world frame)
+# without stopping at intermediate points; stops at the last point.
+# Values <= 0 fall back to the server's ROS parameters of the same name.
+
+# ---------- Goal ----------
+geometry_msgs/Point[] path      # x, y in metres (z ignored), passed in order
+string  drive_mode              # "Ackermann" -> ackermann_cmd, anything else -> cmd_vel (Twist)
+float32 max_linear              # m/s
+float32 max_angular             # rad/s (or steering rad in Ackermann mode)
+float32 min_linear              # m/s, lower bound of forward speed while moving
+float32 kp_steering             # angular = kp_steering * heading_error (to the lookahead point)
+float32 tolerance               # m, distance to the last point at which the path is finished
+float32 acceleration            # m/s^2, Ackermann only (0 = as fast as possible)
+float32 lookahead               # m, distance ahead on the path the robot steers to
+---
+# ---------- Result ----------
+bool    success
+uint32  reached                 # number of path points passed
+string  message
+---
+# ---------- Feedback ----------
+uint32  current_index           # index (into goal.path) of the next point to pass
+geometry_msgs/Point current_target
+float32 distance                # m, robot -> current_target
+float32 remaining               # m, remaining length along the path to the last point
+float32 linear                  # commanded linear speed
+float32 angular                 # commanded angular speed / steering

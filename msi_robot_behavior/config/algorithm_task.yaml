@@ -1,0 +1,6 @@
+msi_algorithm_task:
+  ros__parameters:
+    task_action_name: /msi_algorithm/task          # commands from msi_robot_gui
+    move_to_action_name: /msi_behavior/move_to     # behavior_move_to_target
+    path_follow_action_name: /msi_behavior/path_follow   # behavior_path_follow
+    cancel_timeout: 2.0                            # s, report canceled even if the behavior does not answer

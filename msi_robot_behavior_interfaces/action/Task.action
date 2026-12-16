@@ -1,0 +1,35 @@
+# Task: command from msi_robot_gui to algorithm_task.
+# algorithm_task decides which behavior executes it:
+#   "move_to"     -> behavior_move_to_target (action /msi_behavior/move_to)
+#   "path_follow" -> behavior_path_follow    (action /msi_behavior/path_follow)
+#   "stop"        -> cancel the running behavior (robot stops), succeeds at once
+# Unknown task names are rejected.
+
+# ---------- Goal ----------
+string  task                    # behavior name, e.g. "move_to", "path_follow", "stop"
+
+# parameters used by the behaviors (values <= 0 fall back to the behavior's ROS parameters)
+geometry_msgs/Point[] targets   # x, y in metres (z ignored): move_to targets / path_follow path points, in order
+string  drive_mode              # "Ackermann" -> ackermann_cmd, anything else -> cmd_vel (Twist)
+float32 max_linear              # m/s
+float32 max_angular             # rad/s (or steering rad in Ackermann mode)
+float32 min_linear              # m/s
+float32 kp_steering
+float32 tolerance               # m
+float32 acceleration            # m/s^2, Ackermann only
+float32 lookahead               # m, path_follow only
+---
+# ---------- Result ----------
+bool    success
+string  task                    # behavior that ran
+uint32  reached                 # number of targets / path points reached
+string  message
+---
+# ---------- Feedback ----------
+string  task                    # behavior that is running
+uint32  current_index           # index (into goal.targets) of the target / path point being driven to
+geometry_msgs/Point current_target
+float32 distance                # m, robot -> current target
+float32 remaining               # m, path_follow: remaining length along the path (move_to: 0)
+float32 linear                  # commanded linear speed
+float32 angular                 # commanded angular speed / steering
